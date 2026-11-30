@@ -6,4 +6,4 @@ RUN pip install --no-cache-dir --default-timeout=300 --retries=10 -r requirement
 COPY . .
 RUN mkdir -p /app/data
 EXPOSE 5000
-CMD ["python", "app.py"]
+CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT:-10000} --workers 1 --threads 2 --timeout 300 wsgi:app"]
